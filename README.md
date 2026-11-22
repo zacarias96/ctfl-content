@@ -27,23 +27,23 @@ No GitHub, os testes rodam antes de cada deploy e em todo pull request que alter
 
 ## Estrutura
 
-| Caminho | O que é |
-|---|---|
-| `notes/index.md` | Página inicial do site, com o escopo de cada seção. |
-| `notes/<NN-secao>/` | Uma pasta por capítulo do syllabus. Cada arquivo `NN-nome.md` vira uma página, e o prefixo numérico define a ordem dentro da seção. |
-| `sidebar.json` | Ordem e rótulo das seções (pastas) na barra lateral. |
-| `astro.config.mjs` | Configuração do site. Monta a sidebar a partir do `sidebar.json`. |
-| `src/content.config.ts` | Diz ao Starlight para ler as notas de `notes/`. |
-| `plugins/remark-note-links.mjs` | Converte links relativos entre notas (`../01-fundamentos-de-teste/03-principios-de-teste.md#...`) em rotas do site. |
-| `src/pages/mock-exams.astro` | Página dos simulados (`/mock-exams/`). |
-| `src/scripts/mock-exams.js`, `src/styles/mock-exams.css` | Lógica e estilos dos simulados (modos treino e prova). O mapa `NOTES` em `mock-exams.js` liga cada objetivo de aprendizagem (FL-x.y.z) à nota que o cobre; se uma nota for renomeada, atualize esse mapa. |
-| `src/data/mock-exams.json` | Questões, gabarito e justificativas dos simulados A e B (tradução BSTQB) e C e D (tradução livre do original em inglês). |
-| `public/mock-exams/` | Diagramas usados nas questões. |
-| `references/` | Material de consulta. `ctfl-4.0-syllabus-pt-br.pdf` é o syllabus CTFL 4.0 na tradução do BSTQB. |
-| `.claude/skills/exam-performance/` | Skill do Claude Code (`/exam-performance`) que analisa o resultado da prova por objetivo de aprendizagem e monta um mapa de estudos. Os relatórios ficam em `reports/`, fora do git. |
-| `tests/`, `vitest.config.js` | Testes unitários dos simulados (Vitest + jsdom). |
-| `.github/workflows/deploy.yml` | Roda os testes e publica o site no GitHub Pages a cada push na `main`. |
-| `.github/workflows/tests.yml` | Roda os testes em pull requests que alteram os simulados. |
+| Caminho                                                  | O que é                                                                                                                                                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `notes/index.md`                                         | Página inicial do site, com o escopo de cada seção.                                                                                                                                                                                        |
+| `notes/<NN-secao>/`                                      | Uma pasta por capítulo do syllabus. Cada arquivo `NN-nome.md` vira uma página, e o prefixo numérico define a ordem dentro da seção.                                                                                                        |
+| `sidebar.json`                                           | Ordem e rótulo das seções (pastas) na barra lateral.                                                                                                                                                                                       |
+| `astro.config.mjs`                                       | Configuração do site. Monta a sidebar a partir do `sidebar.json`.                                                                                                                                                                          |
+| `src/content.config.ts`                                  | Diz ao Starlight para ler as notas de `notes/`.                                                                                                                                                                                            |
+| `plugins/remark-note-links.mjs`                          | Converte links relativos entre notas (`../01-fundamentos-de-teste/03-principios-de-teste.md#...`) em rotas do site.                                                                                                                        |
+| `src/pages/mock-exams.astro`                             | Página dos simulados (`/mock-exams/`).                                                                                                                                                                                                     |
+| `src/scripts/mock-exams.js`, `src/styles/mock-exams.css` | Lógica e estilos dos simulados (modos treino e prova). O mapa `NOTES` em `mock-exams.js` liga cada objetivo de aprendizagem (FL-x.y.z) à nota que o cobre; se uma nota for renomeada, atualize esse mapa.                                  |
+| `src/data/mock-exams.json`                               | Questões, gabarito e justificativas dos simulados A e B (tradução BSTQB) e C e D (tradução livre do original em inglês).                                                                                                                   |
+| `public/mock-exams/`                                     | Diagramas usados nas questões.                                                                                                                                                                                                             |
+| `references/`                                            | Material de consulta. `ctfl-4.0-syllabus-pt-br.pdf` é o syllabus CTFL 4.0 na tradução do BSTQB; `ctfl-4.0-sample-exam-c-*` e `ctfl-4.0-sample-exam-d-*` são os simulados C (v1.6) e D (v1.5) originais em inglês, com questões e gabarito. |
+| `.claude/skills/exam-performance/`                       | Skill do Claude Code (`/exam-performance`) que analisa o resultado da prova por objetivo de aprendizagem e monta um mapa de estudos. Os relatórios ficam em `reports/`, fora do git.                                                       |
+| `tests/`, `vitest.config.js`                             | Testes unitários dos simulados (Vitest + jsdom).                                                                                                                                                                                           |
+| `.github/workflows/deploy.yml`                           | Roda os testes e publica o site no GitHub Pages a cada push na `main`.                                                                                                                                                                     |
+| `.github/workflows/tests.yml`                            | Roda os testes em pull requests que alteram os simulados.                                                                                                                                                                                  |
 
 ## Padrão das notas
 
